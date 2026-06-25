@@ -46,7 +46,7 @@ jobs:
       EXPECTED_SUITES: "hardhat-smoke,k6:eth_blockNumber,rit-2wp-smoke"
     steps:
       - name: Checkout rskj-regression
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       # Node 24: rskj-regression needs >=22, and the hardhat suite pins
       # engines.node >=24 (its pnpm-locked toolchain). One runtime for the
@@ -88,21 +88,21 @@ jobs:
           fi
 
       - name: Check out rskj-hardhat-tests (needs SUITES_TOKEN)
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: rsksmart/rskj-hardhat-tests
           token: ${{ secrets.SUITES_TOKEN }}
           path: _suites/rskj-hardhat-tests
 
       - name: Check out rskj-k6-tests (needs SUITES_TOKEN)
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: rsksmart/rskj-k6-tests
           token: ${{ secrets.SUITES_TOKEN }}
           path: _suites/rskj-k6-tests
 
       - name: Check out rootstock-integration-tests (public)
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: rsksmart/rootstock-integration-tests
           path: _suites/rootstock-integration-tests
